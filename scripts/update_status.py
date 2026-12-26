@@ -74,12 +74,14 @@ def title_of(raw: bytes) -> str:
 
 def fail_label(exc: BaseException) -> str:
     reason = getattr(exc, "reason", exc)
+    if isinstance(reason, socket.gaierror):
+        return "无法连通（域名解析失败）"
     if isinstance(reason, (socket.timeout, TimeoutError)):
         return "无法连通（超时）"
     if isinstance(reason, ssl.SSLError):
         return "无法连通（TLS/证书错误）"
     if isinstance(reason, (ConnectionResetError, ConnectionAbortedError, http.client.RemoteDisconnected)):
-        return "无法连通（连接被重置）"
+        return "探测端被拒（连接被重置）"
     if isinstance(reason, ConnectionRefusedError):
         return "无法连通（连接被拒绝）"
     return "无法连通（连接失败）"

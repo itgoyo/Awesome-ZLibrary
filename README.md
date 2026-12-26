@@ -76,6 +76,8 @@
 
 可信度标注：`[官方页]` = 直接出现在 Z-Access 官方页或官方导出文件页脚；`[官方域+社区]` = 域名属官方命名体系且被多方社区来源列为官方入口。
 
+> 读表提示：下方"最新探测结果"来自 GitHub Actions 机房 IP 的自动探测。若官方域名显示「探测端被拒（连接被重置）」或「无法连通」，多数是该 IP 被 DiamWall 等防火墙直接断开，**不代表站点打不开**；请以你本机浏览器/官方 Z-Access 页为准，详见 [自动探测说明](#自动探测说明github-actions)。
+
 | 地址 | 可信度 | 最新探测结果（自动） | 备注 |
 |---|---|---|---|
 | https://z-lib.sk | `[官方页]` | 无法连通（连接被重置） | Z-Access "Official links → Web" 唯一列出的地址 |
@@ -282,9 +284,10 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
   | `301/302/303/307/308` | 记录跳转链与落地地址，例如 `301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页）` |
   | `517`（DiamWall） / `503`+`Checking your browser` / `403`+人机验证标题 | 视为**在线**（反爬人机验证页），例如 `在线 · HTTP 517（DiamWall 人机验证）` |
   | `403/429` 无验证页标题 | `在线 · HTTP 403（访问受限）` |
-  | 连接失败 / 超时 / TLS 错误 | `无法连通（连接失败）` 等，Actions 日志里会打印具体异常 |
+  | 连接失败 / 超时 / TLS 错误 / DNS 失败 | `无法连通（超时）`、`无法连通（域名解析失败）`、`无法连通（TLS/证书错误）` 等；若 TCP 连接被对端重置则记为 `探测端被拒（连接被重置）`，Actions 日志方括号里会打印具体异常 |
 
-- **局限（重要）**：探测出口是 GitHub Actions 的机房 IP（美国/欧洲），和你家宽带完全不同。被反爬网关拦是常态，所以"在线（人机验证）"只说明**域名有人应答**，不代表你浏览器一定能打开；"无法连通"也可能只是 runner 到该域名不通（例如 `z-lib.gs` / `z-lib.fm` 首版在本机就不通），**不等于站点已下线**。"中国大陆可直连"这一属性 runner 无法验证，仍只能靠社区反馈。
+- **局限（重要）**：探测出口是 GitHub Actions 的机房 IP（美国/欧洲），和你家宽带完全不同。被反爬网关拦是常态，所以"在线（人机验证）"只说明**域名有人应答**，不代表你浏览器一定能打开；"无法连通"也可能只是 runner 到该域名不通，**不等于站点已下线**。
+- **实测中的典型误报**（2026-12-26 两次 Actions 运行）：runner 请求官方主域 `z-lib.sk`、`z-library.sk`、`zh.z-lib.sk`、`1lib.sk`、`zh.1lib.sk` 时 TCP 连接被对端直接重置（表中显示 `探测端被拒（连接被重置）`），而在普通浏览器/本机代理网络下这些域名返回的是 517 人机验证页；遇到这类显示请以你本机浏览器和 Z-Access 为准。`z-lib.fm` 是证书已过期（`CERTIFICATE_VERIFY_FAILED: certificate has expired`）、`z-lib.gs` 是域名解析失败（NXDOMAIN），属于探测当时的真实状态。
 - **定时不准时**：GitHub Actions 的 cron 在整点高峰期常延迟几分钟到几十分钟，属正常现象；不是"每天 00:00 整"精确触发。
 - 工作流需要仓库 `Settings → Actions → General → Workflow permissions` 保持默认的 `Read and write permissions`（本仓库已在 yml 中声明 `permissions: contents: write`）；如果给 `main` 开了分支保护，需允许 `github-actions[bot]` 推送，或改为走 PR 流程。
 
