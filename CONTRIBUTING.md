@@ -30,6 +30,13 @@
 3. **实测结果**：测试时间 + 看到的状态（可参考下方命令）。
 4. **来源**：可公开访问的出处链接。
 
+## 自动探测与状态列
+
+- README 里表头带「（自动）」二字的列由 `scripts/update_status.py` 每天北京时间 00:00 经 GitHub Actions 自动重写（工作流：`.github/workflows/update-status.yml`）。
+- **PR 里不要手动修改带「（自动）」的状态列**，改了也会在下次探测时被覆盖；需要补充说明请写进同行的「备注 / 来源 / 说明」列。
+- 想本地预览效果：`python3 scripts/update_status.py`（只会改 README，不会提交，`git checkout -- README.md` 可还原）。
+- 新增镜像时，按「地址 | 最新探测（自动） | 说明」的表格格式加行即可，脚本会自动接管探测，无需在 PR 里写状态。
+
 ## 自测命令
 
 ```bash

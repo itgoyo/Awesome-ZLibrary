@@ -5,9 +5,10 @@
 [![Awesome](https://img.shields.io/badge/Awesome-Z--Library-6f42c1?style=flat-square)](https://github.com/itgoyo/Awesome-ZLibrary)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
 [![Last Update](https://img.shields.io/badge/updated-2026--12--26-orange?style=flat-square)](#更新日志)
+[![Auto Probe](https://img.shields.io/badge/mirror%20status-auto--probed%20daily%2000%3A00%20UTC%2B8-2ea44f?style=flat-square)](#自动探测说明github-actions)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-**最后核验：2026-12-26**（核验方式与局限见 [核验说明](#六核验说明与局限)）
+**最近一次自动探测：2026-12-26 15:35（UTC+8）** — 各表状态列每日 00:00（北京时间）由 GitHub Actions 自动探测刷新，详见 [自动探测说明](#自动探测说明github-actions)；口径与局限见 [核验说明与局限](#六核验说明与局限)。
 
 ---
 
@@ -55,11 +56,13 @@
 - [二、镜像与别名（社区汇总，2026-12-26 实测）](#二镜像与别名社区汇总2026-12-26-实测)
   - [2.1 全部 301 到 z-lib.by 的别名族](#21-全部-301-到-z-libby-的别名族)
   - [2.2 独立解析的社区镜像](#22-独立解析的社区镜像)
-  - [2.3 本次无法连通 / 存疑的地址](#23-本次无法连通--存疑的地址)
+  - [2.3 无法连通 / 存疑的地址](#23-无法连通--存疑的地址)
 - [三、第三方导航与找入口页（非官方）](#三第三方导航与找入口页非官方)
 - [四、真假辨别与防骗清单](#四真假辨别与防骗清单)
 - [五、常见问题 FAQ](#五常见问题-faq)
 - [六、核验说明与局限](#六核验说明与局限)
+  - [自动探测说明（GitHub Actions）](#自动探测说明github-actions)
+  - [人工首版核验与局限](#人工首版核验与局限)
 - [七、来源](#七来源)
 - [八、贡献方式](#八贡献方式)
 - [更新日志](#更新日志)
@@ -73,26 +76,26 @@
 
 可信度标注：`[官方页]` = 直接出现在 Z-Access 官方页或官方导出文件页脚；`[官方域+社区]` = 域名属官方命名体系且被多方社区来源列为官方入口。
 
-| 地址 | 可信度 | 2026-12-26 探测结果 | 备注 |
+| 地址 | 可信度 | 最新探测结果（自动） | 备注 |
 |---|---|---|---|
-| https://z-lib.sk | `[官方页]` | HTTP 517（DiamWall 人机验证页，域名在线） | Z-Access "Official links → Web" 唯一列出的地址 |
-| https://z-library.sk | `[官方页]` | HTTP 517（DiamWall，在线） | 官方下载文件页脚固定列出的主域名 |
-| https://zh.z-library.sk | `[官方域+社区]` | HTTP 517（DiamWall，在线） | 中文界面入口，知乎汇总文所列 |
-| https://zh.z-lib.sk | `[官方域+社区]` | HTTP 517（DiamWall，在线） | z-lib.sk 的中文入口，社区文章列为"官网" |
-| https://1lib.sk | `[官方域+社区]` | HTTP 517（DiamWall，在线） | 旧品牌 1lib，社区文章列为官网入口 |
-| https://zh.1lib.sk | `[官方域+社区]` | HTTP 517（DiamWall，在线） | 1lib.sk 中文入口 |
-| https://z-lib.gd | `[官方域+社区]` | HTTP 503（浏览器校验页，在线） | 2025 年以来长期被社区列为主要入口 |
-| https://zh.z-lib.gd | `[官方域+社区]` | HTTP 503（浏览器校验页，在线） | z-lib.gd 中文入口 |
-| https://z-lib.gl | `[官方域+社区]` | HTTP 503（浏览器校验页，在线） | 社区列为官网入口之一 |
-| https://z-lib.gs | `[官方页]` | 本次连接失败（000） | 官方文件页脚名单；失败可能是本机网络环境所致，以 Z-Access 为准 |
-| https://z-lib.fm | `[官方页]` | 本次连接失败（000） | 同上 |
-| https://go-to-library.sk | `[官方页]` | 脚本请求被 517 拦截，但页面正文可正常读取 | **Z-Access 官方入口页**，找最新地址第一站 |
+| https://z-lib.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | Z-Access "Official links → Web" 唯一列出的地址 |
+| https://z-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | 官方下载文件页脚固定列出的主域名 |
+| https://zh.z-library.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 中文界面入口，知乎汇总文所列 |
+| https://zh.z-lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | z-lib.sk 的中文入口，社区文章列为"官网" |
+| https://1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 旧品牌 1lib，社区文章列为官网入口 |
+| https://zh.1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 1lib.sk 中文入口 |
+| https://z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 2025 年以来长期被社区列为主要入口 |
+| https://zh.z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | z-lib.gd 中文入口 |
+| https://z-lib.gl | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 社区列为官网入口之一 |
+| https://z-lib.gs | `[官方页]` | 无法连通（TLS/证书错误） | 官方文件页脚名单；失败可能是本机网络环境所致，以 Z-Access 为准 |
+| https://z-lib.fm | `[官方页]` | 无法连通（TLS/证书错误） | 同上 |
+| https://go-to-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | **Z-Access 官方入口页**，找最新地址第一站 |
 
 > 说明：`517 / 503` 是 DiamWall、Cloudflare 一类反爬网关返回的"人机验证"页面，**不等于站点挂掉**，正常浏览器完成一次点击验证即可进入。本机是用脚本 + 代理出口 IP 探测，被这类网关拦是正常现象。
 
 ### 1.2 官方社区与通知渠道
 
-| 渠道 | 地址 | 实测 | 说明 |
+| 渠道 | 地址 | 参考状态 | 说明 |
 |---|---|---|---|
 | Z-Access 入口页 | https://go-to-library.sk/ | 页面可读 | 官方发布"当前怎么进"的地方，含客户端、扩展、魔法邮箱、镜像说明 |
 | Telegram 官方频道 | https://t.me/zlibrary_official | HTTP 200 | 域名变化与维护公告首发渠道 |
@@ -125,9 +128,9 @@
 
 Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只列出一个：
 
-| 地址 | 实测 | 说明 |
+| 地址 | 最新探测（自动） | 说明 |
 |---|---|---|
-| https://libb.la | HTTP 503（浏览器校验页，在线） | 官方 Z-Access 页明确列出的用户自建镜像 |
+| https://libb.la | 在线 · HTTP 503（浏览器校验页） | 官方 Z-Access 页明确列出的用户自建镜像 |
 
 ---
 
@@ -139,52 +142,52 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 
 实测（`curl -I`，2026-12-26）：以下域名均返回 `301`，`Location: https://z-lib.by/`。也就是说，**它们现在是同一个站点的不同门牌号，能打开一个就等于能打开 z-lib.by**。
 
-| 地址 | 实测跳转 | 来源 / 备注 |
+| 地址 | 自动探测跳转 | 来源 / 备注 |
 |---|---|---|
-| https://zlib.ch | 301 → z-lib.by | 2026 年社区贴、视频号反复推荐的"国内地址" |
-| https://zlib.by | 301 → z-lib.by | 知乎等社区列为"推荐镜像" |
-| https://z-lib.su | 301/跳转至 z-lib.by | 知乎 2026 汇总文列为"最新镜像 可用" |
-| https://zlib.su | 301 → z-lib.by | 社区镜像清单 |
-| https://zlib.re | 301 → z-lib.by | 社区镜像清单 |
-| https://z-lib.rest | 301 → z-lib.by | 社区镜像清单 |
-| https://zh.101sun.ru | 301 → z-lib.by | 社区整理的"国内可用镜像"中文入口 |
-| https://zh.kgb101.ru | 301 → z-lib.by | 同上 |
-| https://zh.googlebeevil.ru | 301 → z-lib.by | 同上；2026-12 微信文章"阅读原文"跳转入口 |
-| https://zh.vvv101.ru | 301 → z-lib.by | 同上 |
-| https://zh.zzz101.ru | 301 → z-lib.by | 同上 |
-| https://zh.jiaoyuan.ru | 301 → z-lib.by | 同上 |
-| https://zh.tmdgoogle.ru | 301 → z-lib.by | 同上 |
-| https://zh.mex101.ru | 301 → z-lib.by | 同上 |
-| https://zh.can101.ru | 301 → z-lib.by | 同上 |
-| https://zh.nyu101.ru | 301 → z-lib.by | 同上 |
+| https://zlib.ch | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 2026 年社区贴、视频号反复推荐的"国内地址" |
+| https://zlib.by | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 知乎等社区列为"推荐镜像" |
+| https://zlib.su | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 社区镜像清单 |
+| https://zlib.re | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 社区镜像清单 |
+| https://z-lib.rest | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 社区镜像清单 |
+| https://zh.101sun.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 社区整理的"国内可用镜像"中文入口 |
+| https://zh.kgb101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.googlebeevil.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上；2026-12 微信文章"阅读原文"跳转入口 |
+| https://zh.vvv101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.zzz101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.jiaoyuan.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.tmdgoogle.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.mex101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.can101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://zh.nyu101.ru | 301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页） | 同上 |
 
 ### 2.2 独立解析的社区镜像
 
 实测直接返回校验页 / 验证页，没有跳转到 z-lib.by，属于独立部署或独立门面：
 
-| 地址 | 实测 | 来源 / 备注 |
+| 地址 | 最新探测（自动） | 来源 / 备注 |
 |---|---|---|
-| https://z-lib.by | HTTP 503（浏览器校验页，在线） | **当前核心落地域名**；zlib.ch 等一众别名均跳至此，社区反馈国内可直连（视地区/运营商） |
-| https://zlib.bz | HTTP 503（在线） | 2026-12 社区文章列为"国内可用镜像 3"；社区联系邮箱域名亦为 z-lib.bz |
-| https://z-lib.bz | HTTP 503（在线） | zlib.bz 的另一种写法，同一批社区来源 |
-| https://zlib.li | HTTP 503（在线） | 2026-12 社区文章列为"国内可用镜像 2" |
-| https://z-library.im | HTTP 517（DiamWall，在线） | 2026-10 视频号分享的中文入口，页面底部带官方 Z-Access 链接；未列入 Z-Access |
-| https://zh.z-library.im | HTTP 517（DiamWall，在线） | 同上，中文子域 |
-| https://zh.fuckanthropic.ru | HTTP 503（在线） | 2026-12 微信文章给出的中文入口，域名带调侃性质、属社区自建，谨慎对待 |
-| https://zh.fuckfbi.ru | HTTP 503（在线） | 同上 |
-| https://z-library.website | HTTP 503（在线） | 部分中文教程称官方曾在社媒回复推荐；**本次未能在官方渠道核实**，谨慎对待 |
+| https://z-lib.by | 在线 · HTTP 503（浏览器校验页） | **当前核心落地域名**；zlib.ch 等一众别名均跳至此，社区反馈国内可直连（视地区/运营商） |
+| https://zlib.bz | 在线 · HTTP 503（浏览器校验页） | 2026-12 社区文章列为"国内可用镜像 3"；社区联系邮箱域名亦为 z-lib.bz |
+| https://z-lib.bz | 在线 · HTTP 503（浏览器校验页） | zlib.bz 的另一种写法，同一批社区来源 |
+| https://zlib.li | 在线 · HTTP 503（浏览器校验页） | 2026-12 社区文章列为"国内可用镜像 2" |
+| https://z-lib.su | 在线 · HTTP 503（浏览器校验页） | 知乎 2026 汇总文列为"最新镜像 可用"；实测直接返回校验页、未见稳定跳转（个别节点曾落到 z-lib.by） |
+| https://z-library.im | 在线 · HTTP 517（DiamWall 人机验证） | 2026-10 视频号分享的中文入口，页面底部带官方 Z-Access 链接；未列入 Z-Access |
+| https://zh.z-library.im | 在线 · HTTP 517（DiamWall 人机验证） | 同上，中文子域 |
+| https://zh.fuckanthropic.ru | 在线 · HTTP 503（浏览器校验页） | 2026-12 微信文章给出的中文入口，域名带调侃性质、属社区自建，谨慎对待 |
+| https://zh.fuckfbi.ru | 在线 · HTTP 503（浏览器校验页） | 同上 |
+| https://z-library.website | 在线 · HTTP 503（浏览器校验页） | 部分中文教程称官方曾在社媒回复推荐；**本次未能在官方渠道核实**，谨慎对待 |
 
-### 2.3 本次无法连通 / 存疑的地址
+### 2.3 无法连通 / 存疑的地址
 
-| 地址 | 实测 | 说明 |
+| 地址 | 最新探测（自动） | 说明 |
 |---|---|---|
-| https://z-lib.gs | 连接失败（000） | 官方页脚名单成员，可能只是本机网络/地区原因；不要据此判定失效，请以 Z-Access 为准 |
-| https://z-lib.fm | 连接失败（000） | 同上 |
-| https://zlibrary.tk | 解析/连接失败 | 个别视频声称的"镜像站 1"，不可用 |
-| https://zlibrary.ml | 解析/连接失败 | 个别视频声称的"镜像站 2"，不可用 |
-| https://zlibrary.to | 连接失败 | 历史传播过的地址，本次不通 |
-| https://zlib.pub | 连接失败 | 历史传播过的地址，本次不通 |
-| https://z-lib.is | HTTP 200，但为广告跳转页 | 维基百科记载其为**仿冒钓鱼克隆站**，2024-06 安全媒体 Cybernews 报道其泄露约 1000 万用户数据。即使现在能打开也**绝对不要登录**，列入风险名单 |
+| https://z-lib.gs | 无法连通（TLS/证书错误） | 官方页脚名单成员，可能只是本机网络/地区原因；不要据此判定失效，请以 Z-Access 为准 |
+| https://z-lib.fm | 无法连通（TLS/证书错误） | 同上 |
+| https://zlibrary.tk | 无法连通（TLS/证书错误） | 个别视频声称的"镜像站 1"，不可用 |
+| https://zlibrary.ml | 无法连通（TLS/证书错误） | 个别视频声称的"镜像站 2"，不可用 |
+| https://zlibrary.to | 无法连通（TLS/证书错误） | 历史传播过的地址，当前探测不通 |
+| https://zlib.pub | 无法连通（TLS/证书错误） | 历史传播过的地址，当前探测不通 |
+| https://z-lib.is | 无法连通（TLS/证书错误） | 维基百科记载其为**仿冒钓鱼克隆站**，2024-06 安全媒体 Cybernews 报道其泄露约 1000 万用户数据。即使现在能打开也**绝对不要登录**，列入风险名单 |
 | 各类 `zlibrary-xxx.com`、`zlib-入口.cn`、`z-lib-vip.*` | 未列入 | 命名不符合官方体系（固定词干 + 随机短后缀），基本为蹭搜索流量的仿冒站或带推广的导航页 |
 
 ---
@@ -193,13 +196,13 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 
 当官方渠道一时打不开、需要"交叉参考最近几天大家在用哪个域名"时，可以看看这些页面。**它们全部是第三方个人/商业站点，不属于 Z-Library 官方**，只提供地址线索，不要在其上输入账号密码，不要下载它们打包的"客户端合集"。
 
-| 地址 | 名称 / 性质 | 实测 | 风险提示 |
+| 地址 | 名称 / 性质 | 最新探测（自动） | 风险提示 |
 |---|---|---|---|
-| https://zhuanlan.zhihu.com/p/1992242921613853569 | 知乎《2026年ZLibrary最新镜像入口及官网中文网址(持续更新)》，作者 李狗蛋LGD，最后编辑 2026-01-07 | 页面可读 | 本 README 的主要来源之一；其"客户端网盘下载"为第三方转存（夸克网盘 / PikPak），并非官方下载渠道；文中"国内导航入口"含带广告的导航站 |
-| https://book.clouds.pp.ua/ | "电子书最新地址"，个人维护的地址发布页 | HTTP 200 | 页面自述"获取 Z-Library 最新地址、镜像、客户端下载"，可用来对照最近可用域名；非官方 |
-| https://zlib.wwwnav.com/ | "ZLibrary入口 - 官方Z-Library镜像网址（2026更新）" | HTTP 200 | 标题自称官方实为 SEO 导航页，页面挂 Google 广告并引流至网盘/其他导航站；仅作参考，勿信"官方"字样 |
-| https://appxiazai.pages.dev/ | 综合资源导航（影视 / 动漫 / 磁力 / 电子书） | HTTP 200 | 知乎文中的"电子书合集"入口，属泛资源导航，与 Z-Library 官方无关 |
-| https://tboxn.com/sites/320.html | Tbox 导航的 Z-Library 收录页 | 本次未测 | 2026 年视频教程引用，仅供参考 |
+| https://zhuanlan.zhihu.com/p/1992242921613853569 | 知乎《2026年ZLibrary最新镜像入口及官网中文网址(持续更新)》，作者 李狗蛋LGD，最后编辑 2026-01-07 | 在线 · HTTP 403（访问受限） | 本 README 的主要来源之一；其"客户端网盘下载"为第三方转存（夸克网盘 / PikPak），并非官方下载渠道；文中"国内导航入口"含带广告的导航站 |
+| https://book.clouds.pp.ua/ | "电子书最新地址"，个人维护的地址发布页 | 在线 · HTTP 200 | 页面自述"获取 Z-Library 最新地址、镜像、客户端下载"，可用来对照最近可用域名；非官方 |
+| https://zlib.wwwnav.com/ | "ZLibrary入口 - 官方Z-Library镜像网址（2026更新）" | 在线 · HTTP 200 | 标题自称官方实为 SEO 导航页，页面挂 Google 广告并引流至网盘/其他导航站；仅作参考，勿信"官方"字样 |
+| https://appxiazai.pages.dev/ | 综合资源导航（影视 / 动漫 / 磁力 / 电子书） | 在线 · HTTP 200 | 知乎文中的"电子书合集"入口，属泛资源导航，与 Z-Library 官方无关 |
+| https://tboxn.com/sites/320.html | Tbox 导航的 Z-Library 收录页 | 301 → https://www.tboxn.com/sites/320.html｜在线 · HTTP 200 | 2026 年视频教程引用，仅供参考 |
 
 ---
 
@@ -266,12 +269,33 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 
 ## 六、核验说明与局限
 
+### 自动探测说明（GitHub Actions）
+
+- **工作流**：`.github/workflows/update-status.yml`，每天 **UTC 16:00（北京时间 00:00）** 自动运行，也可在仓库 Actions 页手动点 `Run workflow` 触发。
+- **脚本**：`scripts/update_status.py`，只用 Python 3 标准库，无第三方依赖；也可本地运行 `python3 scripts/update_status.py` 预览效果（只改 README，不提交）。
+- **改哪里**：只改表头带"自动"二字的状态列（当前为 1.1、1.4、2.1、2.2、2.3 与第三节，共 6 张表、50 个地址条目）以及顶部"最近一次自动探测"时间戳；**可信度、备注、来源、说明等人工列一概不动**。即使 50 个地址状态全部未变，时间戳也会刷新并留下一条每日提交记录（用于证明任务仍在运行）。
+- **判定规则**：
+
+  | 探测结果 | 写入状态列的文本 |
+  |---|---|
+  | `2xx` | `在线 · HTTP 200` |
+  | `301/302/303/307/308` | 记录跳转链与落地地址，例如 `301 → https://z-lib.by/｜在线 · HTTP 503（浏览器校验页）` |
+  | `517`（DiamWall） / `503`+`Checking your browser` / `403`+人机验证标题 | 视为**在线**（反爬人机验证页），例如 `在线 · HTTP 517（DiamWall 人机验证）` |
+  | `403/429` 无验证页标题 | `在线 · HTTP 403（访问受限）` |
+  | 连接失败 / 超时 / TLS 错误 | `无法连通（连接失败）` 等，Actions 日志里会打印具体异常 |
+
+- **局限（重要）**：探测出口是 GitHub Actions 的机房 IP（美国/欧洲），和你家宽带完全不同。被反爬网关拦是常态，所以"在线（人机验证）"只说明**域名有人应答**，不代表你浏览器一定能打开；"无法连通"也可能只是 runner 到该域名不通（例如 `z-lib.gs` / `z-lib.fm` 首版在本机就不通），**不等于站点已下线**。"中国大陆可直连"这一属性 runner 无法验证，仍只能靠社区反馈。
+- **定时不准时**：GitHub Actions 的 cron 在整点高峰期常延迟几分钟到几十分钟，属正常现象；不是"每天 00:00 整"精确触发。
+- 工作流需要仓库 `Settings → Actions → General → Workflow permissions` 保持默认的 `Read and write permissions`（本仓库已在 yml 中声明 `permissions: contents: write`）；如果给 `main` 开了分支保护，需允许 `github-actions[bot]` 推送，或改为走 PR 流程。
+
+### 人工首版核验与局限
+
 - **时间**：2026-12-26 15:10–15:30 (UTC+8)。
 - **方法**：对每个候选域名执行 `curl -sIL`（跟随跳转）读取 HTTP 状态码、`Location` 与 `<title>`；Z-Access 页面内容通过可渲染的读取工具获取全文。
-- **局限 1**：本机出口是代理 IP，被 DiamWall（517）和 Cloudflare（503）的人机验证页拦截是常态，因此**只能确认"域名在线且有响应"**，无法替代真实浏览器的打开测试；`301` 跳转链是可信的，因为它不经过人机验证。
-- **局限 2**：本机不在中国大陆网络内，"国内可直连"的结论来自社区反馈，**未在境内网络实测**。
-- **局限 3**：标注 `[官方页]` 的条目有官方页面/文件页脚依据；标注社区来源的条目仅代表"2026 年 12 月社区报告可用且实测域名在线"，不代表官方认可。
-- 每一条目的"实测结果"详见上文各表；如与你的实测不一致，欢迎提 Issue 或在 PR 中更新。
+- **局限 1**：首版在本机代理 IP 下完成，被 DiamWall（517）和 Cloudflare（503）的人机验证页拦截是常态，因此**只能确认"域名在线且有响应"**，无法替代真实浏览器的打开测试；`301` 跳转链可信，因为它不经过人机验证。
+- **局限 2**：首版不在中国大陆网络内，"国内可直连"的结论来自社区反馈，**未在境内实测**。
+- **局限 3**：标注 `[官方页]` 的条目有官方页面/文件页脚依据；标注社区来源的条目仅代表"2026 年 12 月社区报告可用且域名在线"，不代表官方认可。
+- 每一条目的探测结果详见上文各表；如与你的实测不一致，欢迎提 Issue 或在 PR 中更新。
 
 ---
 
@@ -307,7 +331,8 @@ curl -sIL -m 10 https://example.com | grep -iE '^(HTTP/|location:)'
 
 | 日期 | 内容 |
 |---|---|
-| 2026-12-26 | 首版：整理官方 Z-Access 页、知乎汇总文与社区来源；实测 40+ 个候选域名，确认 16 个别名 301 至 z-lib.by、9 个独立在线镜像，列出 4 个第三方导航页与 1 个已确认仿冒站（z-lib.is） |
+| 2026-12-26 | 首版：整理官方 Z-Access 页、知乎汇总文与社区来源；实测 40+ 个候选域名，确认 15 个别名 301 至 z-lib.by、10 个独立在线镜像，列出 4 个第三方导航页与 1 个已确认仿冒站（z-lib.is） |
+| 2026-12-26 | 接入自动探测：新增 `scripts/update_status.py` 与 `.github/workflows/update-status.yml`，每天北京时间 00:00 探测 6 张状态表并回写 README 状态列（人工列不动） |
 
 ---
 
