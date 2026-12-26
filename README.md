@@ -78,16 +78,16 @@
 
 | 地址 | 可信度 | 最新探测结果（自动） | 备注 |
 |---|---|---|---|
-| https://z-lib.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | Z-Access "Official links → Web" 唯一列出的地址 |
-| https://z-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | 官方下载文件页脚固定列出的主域名 |
+| https://z-lib.sk | `[官方页]` | 无法连通（连接被重置） | Z-Access "Official links → Web" 唯一列出的地址 |
+| https://z-library.sk | `[官方页]` | 无法连通（连接被重置） | 官方下载文件页脚固定列出的主域名 |
 | https://zh.z-library.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 中文界面入口，知乎汇总文所列 |
-| https://zh.z-lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | z-lib.sk 的中文入口，社区文章列为"官网" |
-| https://1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 旧品牌 1lib，社区文章列为官网入口 |
-| https://zh.1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 1lib.sk 中文入口 |
+| https://zh.z-lib.sk | `[官方域+社区]` | 无法连通（连接被重置） | z-lib.sk 的中文入口，社区文章列为"官网" |
+| https://1lib.sk | `[官方域+社区]` | 无法连通（连接被重置） | 旧品牌 1lib，社区文章列为官网入口 |
+| https://zh.1lib.sk | `[官方域+社区]` | 无法连通（连接被重置） | 1lib.sk 中文入口 |
 | https://z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 2025 年以来长期被社区列为主要入口 |
 | https://zh.z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | z-lib.gd 中文入口 |
 | https://z-lib.gl | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 社区列为官网入口之一 |
-| https://z-lib.gs | `[官方页]` | 无法连通（TLS/证书错误） | 官方文件页脚名单；失败可能是本机网络环境所致，以 Z-Access 为准 |
+| https://z-lib.gs | `[官方页]` | 无法连通（连接失败） | 官方文件页脚名单；失败可能是本机网络环境所致，以 Z-Access 为准 |
 | https://z-lib.fm | `[官方页]` | 无法连通（TLS/证书错误） | 同上 |
 | https://go-to-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | **Z-Access 官方入口页**，找最新地址第一站 |
 
@@ -181,13 +181,13 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 
 | 地址 | 最新探测（自动） | 说明 |
 |---|---|---|
-| https://z-lib.gs | 无法连通（TLS/证书错误） | 官方页脚名单成员，可能只是本机网络/地区原因；不要据此判定失效，请以 Z-Access 为准 |
+| https://z-lib.gs | 无法连通（连接失败） | 官方页脚名单成员，可能只是本机网络/地区原因；不要据此判定失效，请以 Z-Access 为准 |
 | https://z-lib.fm | 无法连通（TLS/证书错误） | 同上 |
-| https://zlibrary.tk | 无法连通（TLS/证书错误） | 个别视频声称的"镜像站 1"，不可用 |
-| https://zlibrary.ml | 无法连通（TLS/证书错误） | 个别视频声称的"镜像站 2"，不可用 |
-| https://zlibrary.to | 无法连通（TLS/证书错误） | 历史传播过的地址，当前探测不通 |
-| https://zlib.pub | 无法连通（TLS/证书错误） | 历史传播过的地址，当前探测不通 |
-| https://z-lib.is | 无法连通（TLS/证书错误） | 维基百科记载其为**仿冒钓鱼克隆站**，2024-06 安全媒体 Cybernews 报道其泄露约 1000 万用户数据。即使现在能打开也**绝对不要登录**，列入风险名单 |
+| https://zlibrary.tk | 无法连通（连接失败） | 个别视频声称的"镜像站 1"，不可用 |
+| https://zlibrary.ml | 无法连通（连接失败） | 个别视频声称的"镜像站 2"，不可用 |
+| https://zlibrary.to | 无法连通（连接被拒绝） | 历史传播过的地址，当前探测不通 |
+| https://zlib.pub | 无法连通（超时） | 历史传播过的地址，当前探测不通 |
+| https://z-lib.is | 在线 · HTTP 200 | 维基百科记载其为**仿冒钓鱼克隆站**，2024-06 安全媒体 Cybernews 报道其泄露约 1000 万用户数据。即使现在能打开也**绝对不要登录**，列入风险名单 |
 | 各类 `zlibrary-xxx.com`、`zlib-入口.cn`、`z-lib-vip.*` | 未列入 | 命名不符合官方体系（固定词干 + 随机短后缀），基本为蹭搜索流量的仿冒站或带推广的导航页 |
 
 ---
