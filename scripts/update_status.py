@@ -10,6 +10,7 @@ Design rules
 
 from __future__ import annotations
 
+import http.client
 import re
 import socket
 import ssl
@@ -77,7 +78,17 @@ def fail_label(exc: BaseException) -> str:
         return "无法连通（超时）"
     if isinstance(reason, ssl.SSLError):
         return "无法连通（TLS/证书错误）"
+    if isinstance(reason, (ConnectionResetError, ConnectionAbortedError, http.client.RemoteDisconnected)):
+        return "无法连通（连接被重置）"
+    if isinstance(reason, ConnectionRefusedError):
+        return "无法连通（连接被拒绝）"
     return "无法连通（连接失败）"
+
+
+def fail_detail(exc: BaseException) -> str:
+    reason = getattr(exc, "reason", exc)
+    text = f"{type(reason).__name__}: {reason}"
+    return text.replace("\n", " ")[:200]
 
 
 def classify(code: int, title: str) -> str:
@@ -107,7 +118,8 @@ def compose(hops: list[str], final_url: str, final_label: str) -> str:
     return f"{chain} → {final_url}｜{final_label}"
 
 
-def probe(url: str) -> str:
+def probe(url: str) -> tuple[str, str]:
+    """Return (status_label, error_detail). error_detail is "" unless the request failed."""
     cur = url
     hops: list[str] = []
     seen = {cur}
@@ -116,7 +128,7 @@ def probe(url: str) -> str:
         try:
             with OPENER.open(req, timeout=TIMEOUT) as resp:
                 raw = resp.read(MAX_BYTES)
-                return compose(hops, cur, classify(resp.status, title_of(raw)))
+                return compose(hops, cur, classify(resp.status, title_of(raw))), ""
         except urllib.error.HTTPError as exc:
             code = exc.code
             loc = exc.headers.get("Location") if exc.headers else None
@@ -124,7 +136,7 @@ def probe(url: str) -> str:
                 nxt = urllib.parse.urljoin(cur, loc.strip())
                 hops.append(str(code))
                 if nxt in seen or len(hops) > MAX_HOPS:
-                    return compose(hops, nxt, "重定向循环或层数过多")
+                    return compose(hops, nxt, "重定向循环或层数过多"), ""
                 seen.add(nxt)
                 cur = nxt
                 continue
@@ -133,9 +145,9 @@ def probe(url: str) -> str:
                 raw = exc.read(MAX_BYTES)
             except Exception:
                 pass
-            return compose(hops, cur, classify(code, title_of(raw)))
+            return compose(hops, cur, classify(code, title_of(raw))), ""
         except Exception as exc:  # noqa: BLE001 - network errors are open-ended
-            return compose(hops, cur, fail_label(exc))
+            return compose(hops, cur, fail_label(exc)), fail_detail(exc)
 
 
 def split_row(line: str) -> list[str]:
@@ -179,10 +191,21 @@ def main() -> int:
     urls = list(dict.fromkeys(u for _, _, u in targets))
     print(f"Probing {len(urls)} unique URLs ...")
     with ThreadPoolExecutor(max_workers=8) as pool:
-        results = dict(zip(urls, pool.map(probe, urls)))
+        raw_results = list(pool.map(probe, urls))
+    results = {u: label for u, (label, _) in zip(urls, raw_results)}
+    details = {u: detail for u, (_, detail) in zip(urls, raw_results)}
 
     for url in urls:
-        print(f"  {url}  ->  {results[url]}")
+        line = f"  {url}  ->  {results[url]}"
+        if details[url]:
+            line += f"    [{details[url]}]"
+        print(line)
+
+    failed = [u for u in urls if details[u]]
+    if failed:
+        print(f"\n{len(failed)} URL(s) could not be reached from this runner "
+              f"(details in brackets above). This is a network-level result of the probe machine, "
+              f"not proof that a domain is offline.")
 
     for line_idx, col_idx, url in targets:
         cells = split_row(lines[line_idx])
