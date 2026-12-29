@@ -8,7 +8,7 @@
 [![Auto Probe](https://img.shields.io/badge/mirror%20status-auto--probed%20daily%2000%3A00%20UTC%2B8-2ea44f?style=flat-square)](#自动探测说明github-actions)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-**最近一次自动探测：2026-12-29 00:02（UTC+8）** — 各表状态列每日 00:00（北京时间）由 GitHub Actions 自动探测刷新，详见 [自动探测说明](#自动探测说明github-actions)；口径与局限见 [核验说明与局限](#六核验说明与局限)。
+**最近一次自动探测：2026-12-30 00:02（UTC+8）** — 各表状态列每日 00:00（北京时间）由 GitHub Actions 自动探测刷新，详见 [自动探测说明](#自动探测说明github-actions)；口径与局限见 [核验说明与局限](#六核验说明与局限)。
 
 ---
 
@@ -81,11 +81,11 @@
 | 地址 | 可信度 | 最新探测结果（自动） | 备注 |
 |---|---|---|---|
 | https://z-lib.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | Z-Access "Official links → Web" 唯一列出的地址 |
-| https://z-library.sk | `[官方页]` | 探测端被拒（连接被重置） | 官方下载文件页脚固定列出的主域名 |
+| https://z-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | 官方下载文件页脚固定列出的主域名 |
 | https://zh.z-library.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 中文界面入口，知乎汇总文所列 |
 | https://zh.z-lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | z-lib.sk 的中文入口，社区文章列为"官网" |
 | https://1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 旧品牌 1lib，社区文章列为官网入口 |
-| https://zh.1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 1lib.sk 中文入口 |
+| https://zh.1lib.sk | `[官方域+社区]` | 探测端被拒（连接被重置） | 1lib.sk 中文入口 |
 | https://z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 2025 年以来长期被社区列为主要入口 |
 | https://zh.z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | z-lib.gd 中文入口 |
 | https://z-lib.gl | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 社区列为官网入口之一 |
