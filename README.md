@@ -8,7 +8,7 @@
 [![Auto Probe](https://img.shields.io/badge/mirror%20status-auto--probed%20daily%2000%3A00%20UTC%2B8-2ea44f?style=flat-square)](#自动探测说明github-actions)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
 
-**最近一次自动探测：2027-01-01 00:02（UTC+8）** — 各表状态列每日 00:00（北京时间）由 GitHub Actions 自动探测刷新，详见 [自动探测说明](#自动探测说明github-actions)；口径与局限见 [核验说明与局限](#六核验说明与局限)。
+**最近一次自动探测：2027-01-02 00:01（UTC+8）** — 各表状态列每日 00:00（北京时间）由 GitHub Actions 自动探测刷新，详见 [自动探测说明](#自动探测说明github-actions)；口径与局限见 [核验说明与局限](#六核验说明与局限)。
 
 ---
 
@@ -80,12 +80,12 @@
 
 | 地址 | 可信度 | 最新探测结果（自动） | 备注 |
 |---|---|---|---|
-| https://z-lib.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | Z-Access "Official links → Web" 唯一列出的地址 |
+| https://z-lib.sk | `[官方页]` | 探测端被拒（连接被重置） | Z-Access "Official links → Web" 唯一列出的地址 |
 | https://z-library.sk | `[官方页]` | 在线 · HTTP 517（DiamWall 人机验证） | 官方下载文件页脚固定列出的主域名 |
-| https://zh.z-library.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 中文界面入口，知乎汇总文所列 |
+| https://zh.z-library.sk | `[官方域+社区]` | 探测端被拒（连接被重置） | 中文界面入口，知乎汇总文所列 |
 | https://zh.z-lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | z-lib.sk 的中文入口，社区文章列为"官网" |
-| https://1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 旧品牌 1lib，社区文章列为官网入口 |
-| https://zh.1lib.sk | `[官方域+社区]` | 探测端被拒（连接被重置） | 1lib.sk 中文入口 |
+| https://1lib.sk | `[官方域+社区]` | 探测端被拒（连接被重置） | 旧品牌 1lib，社区文章列为官网入口 |
+| https://zh.1lib.sk | `[官方域+社区]` | 在线 · HTTP 517（DiamWall 人机验证） | 1lib.sk 中文入口 |
 | https://z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 2025 年以来长期被社区列为主要入口 |
 | https://zh.z-lib.gd | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | z-lib.gd 中文入口 |
 | https://z-lib.gl | `[官方域+社区]` | 在线 · HTTP 503（浏览器校验页） | 社区列为官网入口之一 |
@@ -132,7 +132,7 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 
 | 地址 | 最新探测（自动） | 说明 |
 |---|---|---|
-| https://libb.la | 异常 · HTTP 502 | 官方 Z-Access 页明确列出的用户自建镜像 |
+| https://libb.la | 在线 · HTTP 503（浏览器校验页） | 官方 Z-Access 页明确列出的用户自建镜像 |
 
 ---
 
@@ -169,7 +169,7 @@ Z-Access 页面 "Web Mirrors → Check out these user mirrors" 栏目目前只�
 | 地址 | 最新探测（自动） | 来源 / 备注 |
 |---|---|---|
 | https://z-lib.by | 在线 · HTTP 503（浏览器校验页） | **当前核心落地域名**；zlib.ch 等一众别名均跳至此，社区反馈国内可直连（视地区/运营商） |
-| https://zlib.bz | 异常 · HTTP 502 | 2026-12 社区文章列为"国内可用镜像 3"；社区联系邮箱域名亦为 z-lib.bz |
+| https://zlib.bz | 在线 · HTTP 503（浏览器校验页） | 2026-12 社区文章列为"国内可用镜像 3"；社区联系邮箱域名亦为 z-lib.bz |
 | https://z-lib.bz | 在线 · HTTP 503（浏览器校验页） | zlib.bz 的另一种写法，同一批社区来源 |
 | https://zlib.li | 在线 · HTTP 503（浏览器校验页） | 2026-12 社区文章列为"国内可用镜像 2" |
 | https://z-lib.su | 在线 · HTTP 503（浏览器校验页） | 知乎 2026 汇总文列为"最新镜像 可用"；实测直接返回校验页、未见稳定跳转（个别节点曾落到 z-lib.by） |
